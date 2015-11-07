@@ -3,8 +3,7 @@ Given a string containing just the characters '(' and ')', find the length of th
 For "(()", the longest valid parentheses substring is "()", which has length = 2.
 Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4. 
 
-class Solution {
-public:
+
     int longestValidParentheses(string s) {
         int n = s.size();
         if(n<2) return 0;
@@ -29,4 +28,4 @@ public:
         }
         return max_len;
     }
-};
+

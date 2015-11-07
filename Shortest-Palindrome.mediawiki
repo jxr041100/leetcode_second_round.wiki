@@ -8,6 +8,7 @@ Given "aacecaaa", return "aaacecaaa".
 Given "abcd", return "dcbabcd".
 
 /*******************************************
+(NEED to understand KMP algorithm)
 其实思路也很简单：
 
     求字符串s的翻转s_rev

@@ -31,39 +31,18 @@ Given "abcd", return "dcbabcd".
 梳理一下，就是对于位置i-1而言，公共前缀后缀的长度依次为：p[i-1],p[p[i-1]-1],p[p[p[i-1]-1]-1],……。在此基础上，对于位置i而言，只要比对某几个特定的位置，看s[i]是否能符合条件（即是否和当前公共前缀后缀后的第一个字符相等）就能求得p[i]的值。当然，如果比对某个位置的时候p[x]已经为0，那么就可以马上结束比较跳出循环，然后只要和首字母比对下就行了（因为这种情况说明可能的公共前缀后缀都已经被比对完了，s[i]依然不符合条件，那么只能从头开始了）。
 
 应用了KMP之后的实现代码：
-
-
-
-#include <stdlib.h>
-#include <stdio.h>
-#include <string>
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
-string shortestPalindrome(string s) {
+`class Solution {
+public:
+    string shortestPalindrome(string s) {
         string r = s;
         reverse(r.begin(), r.end());
         string t = s + "#" + r;
-        std::vector<int> p(t.size(), 0);
+        vector<int> p(t.size(), 0);
         for (int i = 1; i < t.size(); ++i) {
             int j = p[i - 1];
             while (j > 0 && t[i] != t[j]) j = p[j - 1];
             p[i] = (j += t[i] == t[j]);
         }
-
-        for(int i = 0;i < p.size();i++)
-        	printf("%d,",p[i]);
-
         return r.substr(0, s.size() - p[t.size() - 1]) + s;
     }
-
-int main( int argc, char** argv )
-{
-  string s = "aacecaaa";
-  cout << s << endl;
-  string result = shortestPalindrome(s);
-  cout << endl;
-  cout << result << endl;
-  return 0;
-}
+};`

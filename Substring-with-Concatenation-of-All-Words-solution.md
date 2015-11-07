@@ -1,6 +1,5 @@
-class Solution {
-public:
-    vector<int> findSubstring(string s, vector<string>& words) {
+vector<int> findSubstring(string s, vector<string>& words) {
+
         vector<int>result;
         int n = s.size();
         int m = words.size();
@@ -8,11 +7,9 @@ public:
         int k = words[0].size();
         unordered_map<string,int> mytable;
         unordered_map<string,int> currtable;
-        int left,right,count;
-        
+        int left,right,count;        
         for(int j = 0;j<m;j++) 
-            mytable[words[j]]++;
-        
+            mytable[words[j]]++;        
         for(int i = 0;i<k;i++)//trying to different poistions
         {
             left = i;
@@ -54,4 +51,3 @@ public:
         }
         return result;
     }
-};
